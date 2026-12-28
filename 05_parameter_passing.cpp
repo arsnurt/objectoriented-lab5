@@ -61,6 +61,16 @@ int main() {
     func1(child);
     func2(&child);
     func3(child);
+    
+    std::cout << "\nConstruct Desc from pointer:\n";
+    {
+        Desc fromPointer(&child);
+    }
+
+    std::cout << "\nCopy-construct Desc from reference:\n";
+    {
+        Desc fromReference(child);
+    }
 
     std::cout << "\nLeaving main:\n";
 }
