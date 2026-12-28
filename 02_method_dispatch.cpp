@@ -3,6 +3,10 @@
 struct Base {
     void show() const { std::cout << "Base::show\n"; }
     virtual void showVirtual() const { std::cout << "Base::showVirtual\n"; }
+    void run() const {
+        show();
+        showVirtual();
+    }
 };
 
 struct Desc : Base {
@@ -22,4 +26,6 @@ int main() {
     std::cout << "Virtual calls:\n";
     asDesc->showVirtual();
     asBase->showVirtual();
+    std::cout << "Calls inside Base::run:\n";
+    d.run();
 }
