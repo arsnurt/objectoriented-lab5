@@ -3,15 +3,25 @@
 struct Base {
     virtual ~Base() = default;
     virtual std::string classname() const { return "Base"; }
+    virtual bool isA(const std::string& name) const {
+        return name == "Base";
+    }
+
 };
 
 struct Desc : Base {
     void extra() const { std::cout << "Desc::extra()\n"; }
     std::string classname() const override { return "Desc"; }
+    bool isA(const std::string& name) const override {
+        return name == "Desc" || Base::isA(name);
+    }
 };
 
 struct Leaf : Desc {
     std::string classname() const override { return "Leaf"; }
+    bool isA(const std::string& name) const override {
+        return name == "Leaf" || Desc::isA(name);
+    }
 };
 
 void tryExtra(Base* object) {
@@ -36,5 +46,10 @@ int main() {
     std::cout << "classname(): " << p->classname() << '\n';
     std::cout << "classname() == Desc: " << (p->classname() == "Desc") << '\n';
     std::cout << "Can cast to Desc: " << (dynamic_cast<Desc*>(p) != nullptr) << '\n';
+
+    std::cout << "isA(Leaf): " << p->isA("Leaf") << '\n';
+    std::cout << "isA(Desc): " << p->isA("Desc") << '\n';
+    std::cout << "isA(Base): " << p->isA("Base") << '\n';
+    std::cout << "isA(Other): " << p->isA("Other") << '\n';
 
 }
