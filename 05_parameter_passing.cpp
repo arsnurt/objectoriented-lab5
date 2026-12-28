@@ -22,9 +22,16 @@ struct Desc : Base {
     void show() const override { std::cout << "Desc::show\n"; }
 };
 
+void printDescCheck(Base* obj) {
+    std::cout << "dynamic_cast<Desc*>: "
+              << (dynamic_cast<Desc*>(obj) != nullptr ? "success" : "failed")
+              << '\n';
+}
+
 void func1(Base obj) {
     std::cout << "func1(Base)\n";
     obj.show();
+    printDescCheck(&obj);
 }
 
 void func2(Base* obj) {
@@ -32,11 +39,13 @@ void func2(Base* obj) {
     if (obj != nullptr) {
         obj->show();
     }
+    printDescCheck(obj);
 }
 
 void func3(Base& obj) {
     std::cout << "func3(Base&)\n";
     obj.show();
+    printDescCheck(&obj);
 }
 
 int main() {
