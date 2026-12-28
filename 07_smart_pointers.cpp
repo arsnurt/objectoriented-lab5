@@ -30,6 +30,14 @@ void consumeUnique(std::unique_ptr<Trace> owner) {
     }
 }
 
+std::shared_ptr<Trace> makeSharedTrace() {
+    return std::make_shared<Trace>("shared");
+}
+
+void reportShared(std::shared_ptr<Trace> owner) {
+    std::cout << "owners inside reportShared: " << owner.use_count() << '\n';
+}
+
 int main() {
     Trace* raw = new Trace("raw");
 
@@ -45,4 +53,17 @@ int main() {
     observeTrace(*owner);
     consumeUnique(std::move(owner));
     std::cout << "owner is empty: " << std::boolalpha << !owner << '\n';
+    std::cout << "\nShare ownership:\n";
+    std::shared_ptr<Trace> saved;
+    {
+        auto local = makeSharedTrace();
+        saved = local;
+        std::cout << "owners in block: " << saved.use_count() << '\n';
+        reportShared(saved);
+    }
+
+    std::cout << "owners after block: " << saved.use_count() << '\n';
+    saved.reset();
+    std::cout << "after reset\n";
+
 }
