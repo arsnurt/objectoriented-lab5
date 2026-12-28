@@ -33,10 +33,29 @@ Base& func3() {
     return local;
 }
 
+Base* func5() {
+    Base* localPointer = new Base(50);
+    return localPointer;
+}
+
+Base& func6() {
+    Base* localPointer = new Base(60);
+    return *localPointer;
+}
+
 int main() {
     std::cout << "Before func1\n";
     Base result = func1();
     std::cout << "After func1: " << result.value << '\n';
     // Base* badPointer = func2();
     // Base& badReference = func3();
+    std::cout << "\nBefore func5\n";
+    Base* pointerResult = func5();
+    std::cout << "After func5: " << pointerResult->value << '\n';
+    delete pointerResult;
+
+    std::cout << "\nBefore func6\n";
+    Base& referenceResult = func6();
+    std::cout << "After func6: " << referenceResult.value << '\n';
+    delete &referenceResult;
 }
