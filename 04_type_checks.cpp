@@ -32,6 +32,15 @@ void tryExtra(Base* object) {
     }
 }
 
+void tryExtraManually(Base* object) {
+    if (object == nullptr || !object->isA("Desc")) {
+        std::cout << "Manual check: cannot cast to Desc\n";
+        return;
+    }
+
+    static_cast<Desc*>(object)->extra();
+}
+
 int main() {
     Desc child;
     Base parent;
@@ -52,4 +61,7 @@ int main() {
     std::cout << "isA(Base): " << p->isA("Base") << '\n';
     std::cout << "isA(Other): " << p->isA("Other") << '\n';
 
+    std::cout << "Manual checks:\n";
+    tryExtraManually(&leaf);
+    tryExtraManually(&parent);
 }
